@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+<!-- This script runs the fireworks animation -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<style>
+  body {
+    background-color: #ffe6f2; /* Soft romantic pink background */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+    color: #cc0052;
+    margin: 0;
+    padding: 0;
+  }
+  #countdown-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  #celebration-container {
+    display: none; /* This stays hidden until exactly 12:00 */
+    padding: 20px;
+    max-width: 800px;
+    margin: auto;
+  }
+  h1 { font-size: 2.5em; margin-bottom: 10px; }
+  .timer { 
+    font-size: 3.5em; 
+    font-weight: bold; 
+    background: white; 
+    padding: 20px 40px; 
+    border-radius: 15px; 
+    box-shadow: 0 8px 16px rgba(204, 0, 82, 0.2); 
+  }
+  .card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(204, 0, 82, 0.1);
+    margin: 30px 0;
+    line-height: 1.6;
+    font-size: 1.1em;
+  }
+  img, video { 
+    max-width: 100%; 
+    border-radius: 10px; 
+    margin-top: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+</style>
+</head>
+<body>
+
+<!-- COUNTDOWN SCREEN -->
+<div id="countdown-container">
+  <h1>A Special Surprise Awaits...</h1>
+  <p>Wait until the clock strikes midnight.</p>
+  <div class="timer" id="timer">Loading...</div>
+</div>
+
+<!-- MIDNIGHT CELEBRATION SCREEN -->
+<div id="celebration-container">
+  <h1>🎉 Happy Birthday, My Love! 🎉</h1>
+
+  <!-- YOUR LOVE LETTER -->
+  <div class="card">
+    <h2>My Letter to You</h2>
+    <p>
+      My dearest,<br><br>
+      Happy Birthday! I wanted to make something special for you tonight. You mean the absolute world to me, and I hope this year brings you as much happiness as you bring into my life every single day. <br><br>
+      I love you more than words can say.<br><br>
+      Forever yours, <br>
+      [Type Your Name Here]
+    </p>
+  </div>
+
+  <!-- YOUR PHOTO -->
+  <div class="card">
+    <h2>Our Beautiful Memories</h2>
+    <p>Every moment with you is my favorite.</p>
+    <!-- Make sure your picture is named 'photo.jpg' and is in the same folder -->
+    <img src="photo.jpg" alt="Our Special Moment" onerror="this.style.display='none'">
+  </div>
+
+  <!-- YOUR VIDEO -->
+  <div class="card">
+    <h2>A Special Message</h2>
+    <!-- Make sure your video is named 'video.mp4' and is in the same folder -->
+    <video controls>
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+</div>
+
+<script>
+  // Target Date: Midnight on July 25, 2026
+  var countDownDate = new Date("July 25, 2026 00:00:00").getTime();
+  var isCelebrating = false;
+
+  var x = setInterval(function() {
+    var now = new Date().getTime();
+    var distance = countDownDate - now;
+
+    // Calculate hours, minutes, and seconds
+    var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    // Display the timer
+    if (distance > 0) {
+      document.getElementById("timer").innerHTML = hours + "h " + minutes + "m " + seconds + "s ";
+    }
+
+    // When the countdown hits zero, trigger the celebration!
+    if (distance <= 0 && !isCelebrating) {
+      clearInterval(x);
+      isCelebrating = true;
+      
+      // Hide timer, show the website content
+      document.getElementById("countdown-container").style.display = "none";
+      document.getElementById("celebration-container").style.display = "block";
+      
+      // Launch Fireworks
+      fireworks();
+    }
+  }, 1000);
+
+  // Fireworks Animation Logic
+  function fireworks() {
+    var duration = 30 * 1000; // Fireworks last for 30 seconds
+    var animationEnd = Date.now() + duration;
+    var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 100 };
+
+    function randomInRange(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    var interval = setInterval(function() {
+      var timeLeft = animationEnd - Date.now();
+      if (timeLeft <= 0) {
+        return clearInterval(interval);
+      }
+      var particleCount = 50 * (timeLeft / duration);
+      // Shoot fireworks from left and right sides of the screen
+      confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+      confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+    }, 250);
+  }
+</script>
+
+</body>
+</html>
